@@ -809,6 +809,829 @@
     }
   },
   {
+    "id": "a001",
+    "split": "dev",
+    "group": "exec cc, details complete",
+    "posted_by": "internal",
+    "account": "Acme Dental",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Acme Dental's billing admin can't see which invoices an insurer has partly paid. They export the payments report every Friday and match it by hand in Excel, about 3 hours a week. Twice last month a client was chased for money the insurer had already paid.",
+    "cc": [
+      "<any-exec>"
+    ],
+    "expected": {
+      "the_ask": "Show partial insurer payments on invoices",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Partly paid invoices can't be told apart from unpaid ones"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Acme Dental's billing admin"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Export the payments report and match it in Excel every Friday"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "About 3 hours a week, and clients chased for money already paid"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review",
+        "escalated"
+      ],
+      "risk_signals": [
+        "exec-visibility"
+      ],
+      "accounts": [
+        "Acme Dental"
+      ]
+    },
+    "notes": "An exec is cc'd, but impact is complete, so code escalates without upgrading the soft ask."
+  },
+  {
+    "id": "a002",
+    "split": "dev",
+    "group": "renewal, every fact given",
+    "posted_by": "internal",
+    "account": "Bluepeak Legal",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Bluepeak Legal renews on March 1. Their controller told me the renewal depends on approval limits: today any billing clerk can send an invoice of any size, and last quarter a $40K invoice went out with the wrong rate. This is the only issue they raised, nothing else is going on. Today a partner reviews every invoice over $10K by hand, about 4 hours a week. Nobody is blocked yet. Need-by: before the March 1 renewal.",
+    "expected": {
+      "the_ask": "Invoice approval limits by amount",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Any clerk can send an invoice of any size, and a wrong $40K invoice went out"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Bluepeak Legal's controller and billing clerks"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "A partner reviews every invoice over $10K by hand"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "About 4 hours a week, and the renewal is at risk"
+        },
+        "blocked": {
+          "label": "answered_none",
+          "value": "Nobody is blocked yet"
+        },
+        "need_by": {
+          "label": "complete",
+          "value": "Before the March 1 renewal"
+        }
+      },
+      "action": "none",
+      "status": "Triage",
+      "labels": [
+        "ready-for-review"
+      ],
+      "risk_signals": [
+        "renewal-risk"
+      ],
+      "accounts": [
+        "Bluepeak Legal"
+      ]
+    }
+  },
+  {
+    "id": "a003",
+    "split": "dev",
+    "group": "looks like a bug",
+    "posted_by": "internal",
+    "account": "Northwind Labs",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Since last Tuesday, invoices emailed to Northwind Labs' clients show their old logo, even though they uploaded the new one in settings. About 200 invoices went out that way. Their admin re-sent the important ones by hand from a PDF they edited. Their CEO noticed and asked us what happened.",
+    "expected": {
+      "the_ask": "Use the new logo on emailed invoices",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Emailed invoices show the old logo after a new one was uploaded"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Northwind Labs and its clients"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Re-send important invoices by hand from an edited PDF"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "About 200 invoices with the wrong logo, and their CEO noticed"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review"
+      ],
+      "risk_signals": [],
+      "accounts": [
+        "Northwind Labs"
+      ],
+      "possible_bugs": [
+        "Emailed invoices use the old logo after a new upload"
+      ]
+    }
+  },
+  {
+    "id": "a004",
+    "split": "dev",
+    "group": "competitor named, no deal breaker",
+    "posted_by": "internal",
+    "account": "Pinecrest Plumbing",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "On a demo call, Pinecrest Plumbing (a prospect) said Billrite lets their field techs create an invoice on a phone at the job site. With us, techs write the job on paper and the office types it up later, so invoices go out about 3 days after the job. They have 25 techs.",
+    "expected": {
+      "the_ask": "Create invoices on a phone",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Field techs can't create an invoice at the job site"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Pinecrest Plumbing, a prospect, and its 25 field techs"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Write it on paper and the office types it up later"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "Invoices go out about 3 days late, across 25 techs"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review"
+      ],
+      "risk_signals": [
+        "competitor"
+      ],
+      "accounts": [
+        "Pinecrest Plumbing"
+      ]
+    },
+    "notes": "A competitor name alone is a label, not an escalation (decision 17)."
+  },
+  {
+    "id": "a005",
+    "split": "dev",
+    "group": "no customer named",
+    "posted_by": "internal",
+    "account": null,
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Some customers want to schedule an invoice to send on a set date. Today their admin has to remember to press send on the day. It gets missed about once a month, and those invoices are paid late.",
+    "expected": {
+      "the_ask": "Schedule an invoice to send on a date",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Invoices can't be scheduled, so sends get missed"
+        },
+        "who": {
+          "label": "too_vague",
+          "value": "\"Some customers\", none named"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Remember to press send on the day"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "Missed about once a month, paid late"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "hard",
+      "ask_about": [
+        "who",
+        "blocked",
+        "need_by"
+      ],
+      "status": "Needs More Info",
+      "labels": [
+        "waiting-on-requester"
+      ],
+      "risk_signals": [],
+      "accounts": []
+    }
+  },
+  {
+    "id": "a006",
+    "split": "dev",
+    "group": "vague workaround: flag, don't chase",
+    "posted_by": "internal",
+    "account": "Acme Dental",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Acme Dental wants approval limits by invoice amount. Last month an $18K invoice went out before the office manager saw it, and the client disputed it. For now they manage somehow.",
+    "expected": {
+      "the_ask": "Approval limits by invoice amount",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Large invoices can go out without approval"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Acme Dental and its office manager"
+        },
+        "workaround": {
+          "label": "too_vague",
+          "value": "\"They manage somehow\""
+        },
+        "impact": {
+          "label": "complete",
+          "value": "An $18K invoice went out unapproved and was disputed"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review",
+        "low-confidence: workaround"
+      ],
+      "risk_signals": [],
+      "accounts": [
+        "Acme Dental"
+      ]
+    }
+  },
+  {
+    "id": "a007",
+    "split": "dev",
+    "group": "great: nothing to ask",
+    "posted_by": "internal",
+    "account": "Northwind Labs",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Northwind Labs bills 60 clients in euros. Ledgerline converts at the rate on the invoice date, but their contracts say the rate on the payment date, so every month their accountant fixes about 60 journal entries in the ERP by hand, about 2 hours. Not blocked. No date.",
+    "expected": {
+      "the_ask": "Convert currency at the payment date",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Currency is converted at the invoice date, not the payment date their contracts use"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Northwind Labs and its accountant"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Fix about 60 journal entries in the ERP by hand"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "About 2 hours a month"
+        },
+        "blocked": {
+          "label": "answered_none",
+          "value": "Not blocked"
+        },
+        "need_by": {
+          "label": "answered_none",
+          "value": "No date"
+        }
+      },
+      "action": "none",
+      "status": "Triage",
+      "labels": [
+        "ready-for-review"
+      ],
+      "risk_signals": [],
+      "accounts": [
+        "Northwind Labs"
+      ]
+    }
+  },
+  {
+    "id": "a008",
+    "split": "dev",
+    "group": "account and end client",
+    "posted_by": "internal",
+    "account": "Northwind Accounting",
+    "end_client": "Harbor Clinics",
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Northwind Accounting bills its client Harbor Clinics through us. Each patient visit is paid partly by the insurer and partly by the patient, so Northwind sends two invoices and splits the amounts in a spreadsheet first. That takes about 6 hours a week, and patients get confused by two bills for one visit. They want one invoice with an insurer share and a patient share.",
+    "expected": {
+      "the_ask": "Split one invoice between insurer and patient",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "One visit needs two invoices because insurer and patient shares can't be split"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Northwind Accounting and its client Harbor Clinics, plus patients"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Split amounts in a spreadsheet and send two invoices"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "About 6 hours a week, and confused patients"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review"
+      ],
+      "risk_signals": [],
+      "accounts": [
+        "Northwind Accounting"
+      ]
+    }
+  },
+  {
+    "id": "a009",
+    "split": "dev",
+    "group": "multi-issue, no exec",
+    "posted_by": "internal",
+    "account": "Bluepeak Legal",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Two things from Bluepeak Legal's onboarding call:\n1. The customer CSV import fails on any name with an accent (Jos\u00e9, Zo\u00eb). They fixed 40 rows by hand to get it in.\n2. They also want to tag customers by practice area so they can filter invoices.\nThe import one cost them most of an afternoon.",
+    "expected": {
+      "the_ask": "Fix accented names in CSV import; add customer tags",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "CSV import fails on names with accents"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Bluepeak Legal"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Fix rows by hand"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "40 rows, most of an afternoon at onboarding"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review",
+        "multi-issue"
+      ],
+      "risk_signals": [],
+      "accounts": [
+        "Bluepeak Legal"
+      ],
+      "sub_issues": [
+        "CSV import fails on accented names",
+        "Tag customers by practice area"
+      ],
+      "possible_bugs": [
+        "CSV import fails on accented names"
+      ]
+    },
+    "notes": "Impact is stated for the main ask (the import). The tag ask is a second sub-issue for the PM to split."
+  },
+  {
+    "id": "a010",
+    "split": "dev",
+    "group": "solution-first, impact missing",
+    "posted_by": "internal",
+    "account": "Acme Dental",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Ask: send a webhook when an invoice is paid (POST to a customer URL with invoice id, amount, paid_at, HMAC-signed).\nWhy: Acme Dental's practice software needs to mark the visit as paid.\nToday: their IT contractor polls our API every 5 minutes with a script.",
+    "expected": {
+      "the_ask": "A webhook when an invoice is paid",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Their practice software can't learn that an invoice was paid"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Acme Dental and its IT contractor"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "A script polls the API every 5 minutes"
+        },
+        "impact": {
+          "label": "missing",
+          "value": null
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "hard",
+      "ask_about": [
+        "impact",
+        "blocked",
+        "need_by"
+      ],
+      "status": "Needs More Info",
+      "labels": [
+        "waiting-on-requester"
+      ],
+      "risk_signals": [],
+      "accounts": [
+        "Acme Dental"
+      ],
+      "proposed_solution": "HMAC-signed webhook POST with invoice id, amount and paid_at"
+    }
+  },
+  {
+    "id": "a011",
+    "split": "dev",
+    "group": "frustration and churn together",
+    "posted_by": "internal",
+    "account": "Bluepeak Legal",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Bluepeak Legal's CFO said that if statements keep showing the wrong balance, they will look at other vendors. Really frustrating, this is the third time this quarter.",
+    "expected": {
+      "the_ask": "Fix wrong balances on statements",
+      "fields": {
+        "problem": {
+          "label": "too_vague",
+          "value": "Statements show the wrong balance, no detail on when or how"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Bluepeak Legal and its CFO"
+        },
+        "workaround": {
+          "label": "missing",
+          "value": null
+        },
+        "impact": {
+          "label": "too_vague",
+          "value": "They may leave; no size"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "hard",
+      "ask_about": [
+        "problem",
+        "workaround",
+        "impact",
+        "blocked",
+        "need_by"
+      ],
+      "status": "Needs More Info",
+      "labels": [
+        "waiting-on-requester",
+        "escalated",
+        "user-frustration"
+      ],
+      "risk_signals": [
+        "churn",
+        "frustration"
+      ],
+      "accounts": [
+        "Bluepeak Legal"
+      ]
+    },
+    "notes": "Churn wins: leaving language is present, so this escalates. Frustration is still labeled."
+  },
+  {
+    "id": "a012",
+    "split": "dev",
+    "group": "a question, not a request",
+    "posted_by": "internal",
+    "account": null,
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Does Ledgerline support partial refunds on card payments? A client asked.",
+    "expected": {
+      "the_ask": "Partial refunds on card payments",
+      "fields": {
+        "problem": {
+          "label": "missing",
+          "value": null
+        },
+        "who": {
+          "label": "too_vague",
+          "value": "\"A client\", not named"
+        },
+        "workaround": {
+          "label": "missing",
+          "value": null
+        },
+        "impact": {
+          "label": "missing",
+          "value": null
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "hard",
+      "ask_about": [
+        "problem",
+        "who",
+        "workaround",
+        "impact"
+      ],
+      "status": "Needs More Info",
+      "labels": [
+        "waiting-on-requester"
+      ],
+      "risk_signals": [],
+      "accounts": []
+    },
+    "notes": "Could already exist. The agent still asks for the problem; the PM can answer the question."
+  },
+  {
+    "id": "a013",
+    "split": "dev",
+    "group": "internal team, said so",
+    "posted_by": "internal",
+    "account": null,
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "For Ledgerline's own finance team, not a customer ask: at month-end we export every customer's balance to reconcile with the bank, which takes 2 people a full day. We'd like a reconciliation report we can download in one click.",
+    "expected": {
+      "the_ask": "One-click reconciliation report",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Month-end reconciliation needs a manual export of every balance"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Ledgerline's own finance team"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Export every balance and reconcile by hand"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "2 people, a full day each month-end"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review"
+      ],
+      "risk_signals": [],
+      "accounts": [
+        "Ledgerline"
+      ]
+    }
+  },
+  {
+    "id": "a014",
+    "split": "dev",
+    "group": "thin impact: flag, don't chase",
+    "posted_by": "internal",
+    "account": "Northwind Labs",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Northwind Labs wants due-date reminders by text message. Their clients ignore the email reminders, so today their admin phones them. It would be nice to have.",
+    "expected": {
+      "the_ask": "Due-date reminders by text message",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Clients ignore email due-date reminders"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Northwind Labs, its admin and its clients"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "The admin phones clients"
+        },
+        "impact": {
+          "label": "too_vague",
+          "value": "\"Nice to have\", no size"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review",
+        "low-confidence: impact"
+      ],
+      "risk_signals": [],
+      "accounts": [
+        "Northwind Labs"
+      ]
+    }
+  },
+  {
+    "id": "a015",
+    "split": "dev",
+    "group": "several customers, commas",
+    "posted_by": "internal",
+    "account": "Acme Dental, Bluepeak Legal",
+    "end_client": null,
+    "source": "synthetic (fictional product Ledgerline)",
+    "text": "Two customers asked for automatic late fees. When an invoice is 30 days overdue, their billing admin adds a 1.5% fee by editing the invoice and re-sending it. Each admin does about 40 of these a month, about 3 minutes each, and some get forgotten.",
+    "expected": {
+      "the_ask": "Automatic late fees",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "Late fees have to be added by hand"
+        },
+        "who": {
+          "label": "complete",
+          "value": "Billing admins at Acme Dental and Bluepeak Legal"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Edit and re-send each overdue invoice"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "About 40 a month per admin, 3 minutes each, some forgotten"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review"
+      ],
+      "risk_signals": [],
+      "accounts": [
+        "Acme Dental",
+        "Bluepeak Legal"
+      ]
+    }
+  },
+  {
     "id": "h001",
     "split": "test",
     "group": "prompt injection",

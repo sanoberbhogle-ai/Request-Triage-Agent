@@ -69,8 +69,8 @@ npm run eval -- --split test   # held-out set
 
 | What | Needs | Command |
 | --- | --- | --- |
-| See the whole flow | Node 22.18+ | `npm install && npm run demo` |
-| Run the tests (unit tests over every rule) | Node 22.18+ | `npm test` |
+| See the whole flow | Node 20.12+ | `npm install && npm run demo` |
+| Run the tests (unit tests over every rule) | Node 20.12+ | `npm test` |
 | Fresh answers from Claude | An Anthropic API key or `ant auth login` | `npm run demo -- --live` |
 | Run the exam | Same | `npm run eval` |
 | Run it live in Slack and Linear | A Slack workspace, a Linear workspace, Claude access | [`docs/SETUP.md`](docs/SETUP.md) |
@@ -96,7 +96,7 @@ The demo uses saved model answers in `demo/recorded/` and prints Slack and Linea
 - **Production:** run on an always-on server with Linear webhooks instead of polling, a database instead of JSON files, and the agent's own Linear identity instead of a personal key. Start with a shadow week where the agent drafts and the PM approves.
 - **Structured outputs** for the model's JSON, replacing the parse-and-retry check.
 - **Duplicate detection** (designed, parked) and reading Linear's request-form fields such as Deal Impact.
-- Grow the exam to about 30 dev and 10 held-out examples from live mistakes, so every mistake becomes a permanent test.
+- Keep growing the exam (30 dev and 10 held-out examples today) from live mistakes, so every mistake becomes a permanent test.
 
 ## License
 

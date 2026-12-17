@@ -691,6 +691,11 @@ At most 2 questions and 5 reminders per request (3 + 2). Escalation pings the PM
 **Why:** the closer the requester is to done, the lighter the follow-up. Pestering is the worse mistake (14).
 The table in 67 is updated to match.
 
+## 69. Run the TypeScript through tsx, not Node's type stripping
+
+The scripts used to run `.mts` files with plain `node`, which only works on Node 22.18+. On an older Node, `npm run demo` failed with `Unknown file extension ".mts"` before any of our code ran, so not even a version check could help. Now every script runs through `tsx` (a dev dependency), which works on any supported Node. The demo, tests and eval run on Node 20.12+ (`process.loadEnvFile`); the live agent needs Node 22 for the built-in `WebSocket`. CI runs on Node 20 and 22.
+**Why:** a reviewer cloning the repo should see the demo on the first try, whatever Node their laptop has. Cost: one extra dev dependency.
+
 ## 25. Quality grades
 
 Requests are **bad** (a feature, no problem), **okay** (clear problem, some gaps), or **great** (problem, impact, blocked and need-by in a few lines).

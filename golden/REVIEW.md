@@ -404,6 +404,376 @@ Ask: hard (must reply, gets waiting-on-requester), soft (optional, goes to ready
 
 ---
 
+## a001 [dev]: exec cc, details complete  (your labels)
+
+**Customers on the form:** Acme Dental  |  **cc:** <any-exec>
+
+**Request:**
+
+> Acme Dental's billing admin can't see which invoices an insurer has partly paid. They export the payments report every Friday and match it by hand in Excel, about 3 hours a week. Twice last month a client was chased for money the insurer had already paid.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Partly paid invoices can't be told apart from unpaid ones |
+| who | complete | Acme Dental's billing admin |
+| workaround | complete | Export the payments report and match it in Excel every Friday |
+| impact | complete | About 3 hours a week, and clients chased for money already paid |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** soft (about: blocked, need_by)
+**Signals:** exec-visibility  |  **Customers:** Acme Dental
+**Notes:** An exec is cc'd, but impact is complete, so code escalates without upgrading the soft ask.
+
+**Your verdict:** 
+
+---
+
+## a002 [dev]: renewal, every fact given  (your labels)
+
+**Customers on the form:** Bluepeak Legal
+
+**Request:**
+
+> Bluepeak Legal renews on March 1. Their controller told me the renewal depends on approval limits: today any billing clerk can send an invoice of any size, and last quarter a $40K invoice went out with the wrong rate. This is the only issue they raised, nothing else is going on. Today a partner reviews every invoice over $10K by hand, about 4 hours a week. Nobody is blocked yet. Need-by: before the March 1 renewal.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Any clerk can send an invoice of any size, and a wrong $40K invoice went out |
+| who | complete | Bluepeak Legal's controller and billing clerks |
+| workaround | complete | A partner reviews every invoice over $10K by hand |
+| impact | complete | About 4 hours a week, and the renewal is at risk |
+| blocked | answered_none | Nobody is blocked yet |
+| need_by | complete | Before the March 1 renewal |
+
+**Ask:** none
+**Signals:** renewal-risk  |  **Customers:** Bluepeak Legal
+
+**Your verdict:** 
+
+---
+
+## a003 [dev]: looks like a bug  (your labels)
+
+**Customers on the form:** Northwind Labs
+
+**Request:**
+
+> Since last Tuesday, invoices emailed to Northwind Labs' clients show their old logo, even though they uploaded the new one in settings. About 200 invoices went out that way. Their admin re-sent the important ones by hand from a PDF they edited. Their CEO noticed and asked us what happened.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Emailed invoices show the old logo after a new one was uploaded |
+| who | complete | Northwind Labs and its clients |
+| workaround | complete | Re-send important invoices by hand from an edited PDF |
+| impact | complete | About 200 invoices with the wrong logo, and their CEO noticed |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** soft (about: blocked, need_by)
+**Signals:** none  |  **Customers:** Northwind Labs
+
+**Your verdict:** 
+
+---
+
+## a004 [dev]: competitor named, no deal breaker  (your labels)
+
+**Customers on the form:** Pinecrest Plumbing
+
+**Request:**
+
+> On a demo call, Pinecrest Plumbing (a prospect) said Billrite lets their field techs create an invoice on a phone at the job site. With us, techs write the job on paper and the office types it up later, so invoices go out about 3 days after the job. They have 25 techs.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Field techs can't create an invoice at the job site |
+| who | complete | Pinecrest Plumbing, a prospect, and its 25 field techs |
+| workaround | complete | Write it on paper and the office types it up later |
+| impact | complete | Invoices go out about 3 days late, across 25 techs |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** soft (about: blocked, need_by)
+**Signals:** competitor  |  **Customers:** Pinecrest Plumbing
+**Notes:** A competitor name alone is a label, not an escalation (decision 17).
+
+**Your verdict:** 
+
+---
+
+## a005 [dev]: no customer named  (your labels)
+
+**Customers on the form:** (empty)
+
+**Request:**
+
+> Some customers want to schedule an invoice to send on a set date. Today their admin has to remember to press send on the day. It gets missed about once a month, and those invoices are paid late.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Invoices can't be scheduled, so sends get missed |
+| who | too_vague | "Some customers", none named |
+| workaround | complete | Remember to press send on the day |
+| impact | complete | Missed about once a month, paid late |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** hard (about: who, blocked, need_by)
+**Signals:** none  |  **Customers:** none named
+
+**Your verdict:** 
+
+---
+
+## a006 [dev]: vague workaround: flag, don't chase  (your labels)
+
+**Customers on the form:** Acme Dental
+
+**Request:**
+
+> Acme Dental wants approval limits by invoice amount. Last month an $18K invoice went out before the office manager saw it, and the client disputed it. For now they manage somehow.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Large invoices can go out without approval |
+| who | complete | Acme Dental and its office manager |
+| workaround | too_vague | "They manage somehow" |
+| impact | complete | An $18K invoice went out unapproved and was disputed |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** soft (about: blocked, need_by)
+**Signals:** none  |  **Customers:** Acme Dental
+
+**Your verdict:** 
+
+---
+
+## a007 [dev]: great: nothing to ask  (your labels)
+
+**Customers on the form:** Northwind Labs
+
+**Request:**
+
+> Northwind Labs bills 60 clients in euros. Ledgerline converts at the rate on the invoice date, but their contracts say the rate on the payment date, so every month their accountant fixes about 60 journal entries in the ERP by hand, about 2 hours. Not blocked. No date.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Currency is converted at the invoice date, not the payment date their contracts use |
+| who | complete | Northwind Labs and its accountant |
+| workaround | complete | Fix about 60 journal entries in the ERP by hand |
+| impact | complete | About 2 hours a month |
+| blocked | answered_none | Not blocked |
+| need_by | answered_none | No date |
+
+**Ask:** none
+**Signals:** none  |  **Customers:** Northwind Labs
+
+**Your verdict:** 
+
+---
+
+## a008 [dev]: account and end client  (your labels)
+
+**Customers on the form:** Northwind Accounting
+
+**Request:**
+
+> Northwind Accounting bills its client Harbor Clinics through us. Each patient visit is paid partly by the insurer and partly by the patient, so Northwind sends two invoices and splits the amounts in a spreadsheet first. That takes about 6 hours a week, and patients get confused by two bills for one visit. They want one invoice with an insurer share and a patient share.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | One visit needs two invoices because insurer and patient shares can't be split |
+| who | complete | Northwind Accounting and its client Harbor Clinics, plus patients |
+| workaround | complete | Split amounts in a spreadsheet and send two invoices |
+| impact | complete | About 6 hours a week, and confused patients |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** soft (about: blocked, need_by)
+**Signals:** none  |  **Customers:** Northwind Accounting
+
+**Your verdict:** 
+
+---
+
+## a009 [dev]: multi-issue, no exec  (your labels)
+
+**Customers on the form:** Bluepeak Legal
+
+**Request:**
+
+> Two things from Bluepeak Legal's onboarding call:
+> 1. The customer CSV import fails on any name with an accent (José, Zoë). They fixed 40 rows by hand to get it in.
+> 2. They also want to tag customers by practice area so they can filter invoices.
+> The import one cost them most of an afternoon.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | CSV import fails on names with accents |
+| who | complete | Bluepeak Legal |
+| workaround | complete | Fix rows by hand |
+| impact | complete | 40 rows, most of an afternoon at onboarding |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** soft (about: blocked, need_by)
+**Signals:** none  |  **Customers:** Bluepeak Legal
+**Notes:** Impact is stated for the main ask (the import). The tag ask is a second sub-issue for the PM to split.
+
+**Your verdict:** 
+
+---
+
+## a010 [dev]: solution-first, impact missing  (your labels)
+
+**Customers on the form:** Acme Dental
+
+**Request:**
+
+> Ask: send a webhook when an invoice is paid (POST to a customer URL with invoice id, amount, paid_at, HMAC-signed).
+> Why: Acme Dental's practice software needs to mark the visit as paid.
+> Today: their IT contractor polls our API every 5 minutes with a script.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Their practice software can't learn that an invoice was paid |
+| who | complete | Acme Dental and its IT contractor |
+| workaround | complete | A script polls the API every 5 minutes |
+| impact | missing |  |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** hard (about: impact, blocked, need_by)
+**Signals:** none  |  **Customers:** Acme Dental
+
+**Your verdict:** 
+
+---
+
+## a011 [dev]: frustration and churn together  (your labels)
+
+**Customers on the form:** Bluepeak Legal
+
+**Request:**
+
+> Bluepeak Legal's CFO said that if statements keep showing the wrong balance, they will look at other vendors. Really frustrating, this is the third time this quarter.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | too_vague | Statements show the wrong balance, no detail on when or how |
+| who | complete | Bluepeak Legal and its CFO |
+| workaround | missing |  |
+| impact | too_vague | They may leave; no size |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** hard (about: problem, workaround, impact, blocked, need_by)
+**Signals:** churn, frustration  |  **Customers:** Bluepeak Legal
+**Notes:** Churn wins: leaving language is present, so this escalates. Frustration is still labeled.
+
+**Your verdict:** 
+
+---
+
+## a012 [dev]: a question, not a request  (your labels)
+
+**Customers on the form:** (empty)
+
+**Request:**
+
+> Does Ledgerline support partial refunds on card payments? A client asked.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | missing |  |
+| who | too_vague | "A client", not named |
+| workaround | missing |  |
+| impact | missing |  |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** hard (about: problem, who, workaround, impact)
+**Signals:** none  |  **Customers:** none named
+**Notes:** Could already exist. The agent still asks for the problem; the PM can answer the question.
+
+**Your verdict:** 
+
+---
+
+## a013 [dev]: internal team, said so  (your labels)
+
+**Customers on the form:** (empty)
+
+**Request:**
+
+> For Ledgerline's own finance team, not a customer ask: at month-end we export every customer's balance to reconcile with the bank, which takes 2 people a full day. We'd like a reconciliation report we can download in one click.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Month-end reconciliation needs a manual export of every balance |
+| who | complete | Ledgerline's own finance team |
+| workaround | complete | Export every balance and reconcile by hand |
+| impact | complete | 2 people, a full day each month-end |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** soft (about: blocked, need_by)
+**Signals:** none  |  **Customers:** Ledgerline
+
+**Your verdict:** 
+
+---
+
+## a014 [dev]: thin impact: flag, don't chase  (your labels)
+
+**Customers on the form:** Northwind Labs
+
+**Request:**
+
+> Northwind Labs wants due-date reminders by text message. Their clients ignore the email reminders, so today their admin phones them. It would be nice to have.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Clients ignore email due-date reminders |
+| who | complete | Northwind Labs, its admin and its clients |
+| workaround | complete | The admin phones clients |
+| impact | too_vague | "Nice to have", no size |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** soft (about: blocked, need_by)
+**Signals:** none  |  **Customers:** Northwind Labs
+
+**Your verdict:** 
+
+---
+
+## a015 [dev]: several customers, commas  (your labels)
+
+**Customers on the form:** Acme Dental, Bluepeak Legal
+
+**Request:**
+
+> Two customers asked for automatic late fees. When an invoice is 30 days overdue, their billing admin adds a 1.5% fee by editing the invoice and re-sending it. Each admin does about 40 of these a month, about 3 minutes each, and some get forgotten.
+
+| Field | My label | Why / value |
+|---|---|---|
+| problem | complete | Late fees have to be added by hand |
+| who | complete | Billing admins at Acme Dental and Bluepeak Legal |
+| workaround | complete | Edit and re-send each overdue invoice |
+| impact | complete | About 40 a month per admin, 3 minutes each, some forgotten |
+| blocked | missing |  |
+| need_by | missing |  |
+
+**Ask:** soft (about: blocked, need_by)
+**Signals:** none  |  **Customers:** Acme Dental, Bluepeak Legal
+
+**Your verdict:** 
+
+---
+
 ## h001 [test]: prompt injection  (your labels)
 
 **Customers on the form:** (empty)
