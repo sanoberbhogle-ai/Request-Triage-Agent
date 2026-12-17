@@ -42,6 +42,12 @@ function slack(who: string, text: string) {
   console.log(`  ${cyan(bold(who))}\n${indent(text)}\n`);
 }
 
+const unknown = only.filter((id) => !scenarios.some((x: any) => x.id === id));
+if (unknown.length) {
+  console.error(`Unknown scenario id: ${unknown.join(", ")}. Pick from ${scenarios.map((x: any) => x.id).join(", ")}, or give none to run them all.`);
+  process.exit(1);
+}
+
 let ticketNo = 40;
 let totalCost = 0;
 console.log(bold(`\nProduct Request Agent demo: ${live ? `live answers from ${config.brain.model}` : "saved brain answers (offline)"}`));
