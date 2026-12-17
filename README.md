@@ -6,8 +6,13 @@
 
 <!-- Demo video: add the link here once recorded (see docs/RECORDING.md) -->
 
+See the whole flow on 5 requests, offline, with no accounts or keys (needs Node.js 22.18 or newer):
+
 ```
-npm install && npm run demo     # the whole flow on 5 requests, offline, no accounts or keys
+git clone https://github.com/sanoberbhogle-ai/Request-Triage-Agent.git
+cd Request-Triage-Agent
+npm install
+npm run demo
 ```
 
 > I built this for a real product team and tested it live in Slack and Linear. This public copy runs on synthetic data for a fictional B2B invoicing product, **Ledgerline**. The code, the decisions and the lessons are the real ones.
