@@ -64,8 +64,8 @@ npm run eval -- --split test   # held-out set
 
 | What | Needs | Command |
 | --- | --- | --- |
-| See the whole flow | Node 22.18+ | `npm install && npm run demo` |
-| Run the tests (unit tests over every rule) | Node 22.18+ | `npm test` |
+| See the whole flow | Node 20.12+ | `npm install && npm run demo` |
+| Run the tests (unit tests over every rule) | Node 20.12+ | `npm test` |
 | Fresh answers from Claude | An Anthropic API key or `ant auth login` | `npm run demo -- --live` |
 | Run the exam | Same | `npm run eval` |
 | Run it live in Slack and Linear | A Slack workspace, a Linear workspace, Claude access | [`docs/SETUP.md`](docs/SETUP.md) |

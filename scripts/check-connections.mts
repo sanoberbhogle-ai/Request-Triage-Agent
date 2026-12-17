@@ -1,5 +1,5 @@
 // Read-only connection test. Posts nothing, creates nothing, never prints a secret.
-// Run: node scripts/check-connections.mts
+// Run: npx tsx scripts/check-connections.mts
 
 import { readFileSync } from "node:fs";
 

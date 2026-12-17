@@ -1,5 +1,5 @@
 // Writes golden/REVIEW.md: a readable sheet for the PM to check the answer keys.
-// Run: node scripts/review-sheet.mts
+// Run: npx tsx scripts/review-sheet.mts
 import { readFileSync, writeFileSync } from "node:fs";
 
 const examples = JSON.parse(readFileSync(new URL("../golden/examples.json", import.meta.url), "utf8"));

@@ -6,7 +6,7 @@ Use a **test** Slack workspace (a free one is fine) and a **private test** Linea
 
 ## What you need
 
-- **Node.js 22.18 or newer** (uses built-in TypeScript type stripping, `fetch` and `WebSocket`). `npm install` adds one runtime package, the Anthropic SDK.
+- **Node.js 22 or newer** for the live agent (`npm start` uses the built-in `WebSocket`). The demo, tests and eval run on Node 20.12+. Scripts run the TypeScript through `tsx`, so any Node version in that range works. `npm install` adds one runtime package, the Anthropic SDK.
 - **Claude access**, one of:
   - `ant auth login` once (a Claude Console account), or `ANTHROPIC_API_KEY` in `.env`, with `brain.provider` set to `"api"` (the default), or
   - the **Claude Code CLI**, installed and logged in, with `brain.provider` set to `"cli"`. The brain then runs `claude -p` with no tools.
@@ -136,7 +136,7 @@ Roadmap messages need the stage to stay put for 1 minute before they are sent, s
 ## Making changes
 
 - **The prompt** (`prompts/enrich.md`): change one thing at a time, bump `Prompt version` at the top, then run `npm run eval` (three times before trusting a result). The pass mark is 25 of 30 right actions (83%) and at most one good request pestered. Run `npm run eval -- --split test` only before calling a prompt version done.
-- **The exam** (`golden/examples.json`): add requests with the PM's labels, as `dev` (tune on these) or `test` (held out). Keep teaching examples (`golden/teaching.json`) out of it. Run `node scripts/review-sheet.mts` to get a readable sheet for the PM.
+- **The exam** (`golden/examples.json`): add requests with the PM's labels, as `dev` (tune on these) or `test` (held out). Keep teaching examples (`golden/teaching.json`) out of it. Run `npx tsx scripts/review-sheet.mts` to get a readable sheet for the PM.
 - **Rules** (`src/agent-rules.mts`, `src/decide.mts`): plain functions. Add a test in the matching `.test.mts` for every rule you change.
 - **Messages to requesters**: `REMINDERS`, `NO_RESPONSE_MESSAGE` and `STAGE_MESSAGES` in `src/agent-rules.mts`. The follow-up questions come from the prompt.
 - After any change: `npm test`, then restart `npm start`.
