@@ -56,10 +56,10 @@ An exam of requests with the PM's answer key (`golden/examples.json`), scored on
 
 On the original 15 real requests, prompt v2 got the right action on **10 of 14** and pestered **4** good requests. After v4 it got **14 to 15 of 15** with **none pestered**, across 7 runs. The first full eval cost **$10.64**; isolating the model from my laptop's hidden context cut that to **$0.21**, about 50x less. Full history: [`results/README.md`](results/README.md).
 
-The weakness I'd name myself: 15 examples is small, and I tuned on them. The public Ledgerline set adds **10 held-out examples** (prompt injection, company jargon, churn, frustration, customers split by spaces) that are never used while changing the prompt.
+The weakness I'd name myself: 15 examples is small, and I tuned on them. The public Ledgerline set adds **10 held-out examples** (prompt injection, company jargon, churn, frustration, customers split by spaces) that are never used while changing the prompt. On the public set, prompt v10 got **29 of 30** right on dev and **9 of 10** on the held-out test split, with 1 good request pestered on each, at about **$0.015 a request**.
 
 ```
-npm run eval                   # dev set, about $0.25 a run
+npm run eval                   # dev set, about $0.45 a run
 npm run eval -- --split test   # held-out set
 ```
 

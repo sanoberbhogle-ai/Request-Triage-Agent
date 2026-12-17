@@ -20,9 +20,16 @@ The agent was first tuned on 15 real requests from a product team (kept private)
 
 Prompt v10 is v9 with the company words swapped for Ledgerline's. The set has 30 `dev` examples (15 rewritten from the original cases, plus 15 new ones: exec cc, renewal, bugs, competitors, end clients, multi-issue, thin answers and more) and 10 held-out `test` examples (prompt injection, jargon, churn, frustration, customers split by spaces, and more).
 
-| Prompt | Split | Runs | Right action | Pestered | Field states right |
-| --- | --- | --- | --- | --- | --- |
-| v10 | dev | not run yet | | | |
-| v10 | test | not run yet | | | |
+| Prompt | Split | Runs | Right action | Pestered | Field states right | Cost per request |
+| --- | --- | --- | --- | --- | --- | --- |
+| v10 | dev | 1 | 29 of 30 | 1 | 166 of 180 (92%) | $0.015 |
+| v10 | test (held out) | 1 | 9 of 10 | 1 | 58 of 60 (97%) | $0.012 |
 
-Run `npm run eval` three times and `npm run eval -- --split test` once, then fill this in.
+Both splits pass (pass mark: 25 of 30 right on dev, 9 of 10 on test, and at most 1 good request pestered). Run on Dec 17, 2026 through the Claude Code CLI provider.
+
+**What the misses show.** Both misses are the same kind: the agent asked a hard question where the answer key wanted a soft one, because it judged one field too vague.
+
+- a009 (dev): a two-part onboarding request from Bluepeak Legal. The agent called "who" too vague even though the customer is named. "Bluepeak's onboarding call" doesn't say which users hit the bug, so this is a judgment call, not a clear error.
+- h006 (test): "Their approvers click approve on each one. It's annoying." The agent called the problem too vague and also flagged frustration. The answer key says the problem is clear and only the impact is vague, so the agent should flag it, not chase it.
+
+The held-out split scoring close to dev suggests the prompt isn't overfit to the dev examples. One run per split is thin, though. Answers vary a little between runs, so the next step is 3 dev runs to see the spread, then a prompt fix for "don't escalate to a hard ask over one vague field" checked against both splits.
