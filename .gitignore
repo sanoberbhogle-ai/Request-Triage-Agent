@@ -1,0 +1,12 @@
+# Secrets and real IDs never go to Git
+.env
+config.json
+
+# The agent's local memory and run output
+state/
+results/*
+!results/README.md
+!results/sample/
+
+node_modules/
+.DS_Store
