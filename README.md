@@ -91,7 +91,7 @@ The demo uses saved model answers in `demo/recorded/` and prints Slack and Linea
 - **Production:** run on an always-on server with Linear webhooks instead of polling, a database instead of JSON files, and the agent's own Linear identity instead of a personal key. Start with a shadow week where the agent drafts and the PM approves.
 - **Structured outputs** for the model's JSON, replacing the parse-and-retry check.
 - **Duplicate detection** (designed, parked) and reading Linear's request-form fields such as Deal Impact.
-- Grow the exam to about 30 dev and 10 held-out examples from live mistakes, so every mistake becomes a permanent test.
+- Keep growing the exam (30 dev and 10 held-out examples today) from live mistakes, so every mistake becomes a permanent test.
 
 ## License
 

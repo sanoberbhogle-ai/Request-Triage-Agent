@@ -18,7 +18,7 @@ The agent was first tuned on 15 real requests from a product team (kept private)
 
 ## Synthetic Ledgerline set (this repo)
 
-Prompt v10 is v9 with the company words swapped for Ledgerline's. The set has 15 `dev` examples (one per case from the original set, rewritten) and 10 held-out `test` examples (prompt injection, jargon, churn, frustration, customers split by spaces, and more).
+Prompt v10 is v9 with the company words swapped for Ledgerline's. The set has 30 `dev` examples (15 rewritten from the original cases, plus 15 new ones: exec cc, renewal, bugs, competitors, end clients, multi-issue, thin answers and more) and 10 held-out `test` examples (prompt injection, jargon, churn, frustration, customers split by spaces, and more).
 
 | Prompt | Split | Runs | Right action | Pestered | Field states right |
 | --- | --- | --- | --- | --- | --- |
