@@ -1,0 +1,51 @@
+{
+  "_note": "Hand-written sample answer in the brain's exact JSON shape, so the demo runs offline. Replace with real model output: npm run demo -- --record",
+  "answer": {
+    "summary": "Northwind Labs' finance team emails for copies of old invoices; support forwards each by hand",
+    "the_ask": "Self-serve access to past invoices and receipts",
+    "fields": {
+      "problem": {
+        "state": "complete",
+        "value": "Northwind's finance team can't get copies of old invoices and receipts themselves"
+      },
+      "who": {
+        "state": "complete",
+        "value": "Northwind Labs' finance team, and Ledgerline support agents"
+      },
+      "workaround": {
+        "state": "complete",
+        "value": "Support agents find each invoice and forward it by email"
+      },
+      "impact": {
+        "state": "complete",
+        "value": "About 15 emails a week, about 5 minutes each"
+      },
+      "blocked": {
+        "state": "answered_none",
+        "value": "Nobody is blocked"
+      },
+      "need_by": {
+        "state": "answered_none",
+        "value": "No date"
+      }
+    },
+    "accounts": [
+      "Northwind Labs"
+    ],
+    "end_client": null,
+    "proposed_solution": "A customer portal",
+    "sub_issues": [],
+    "possible_bugs": [],
+    "possible_duplicate_of": null,
+    "risk_signals": [],
+    "low_confidence_fields": [],
+    "impact_question": null,
+    "urgent_followup": null,
+    "ask": {
+      "type": "none",
+      "fields": [],
+      "message": null
+    },
+    "confidence": "high"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "_note": "Hand-written sample answer in the brain's exact JSON shape, so the demo runs offline. Replace with real model output: npm run demo -- --record",
+  "answer": {
+    "summary": "Northwind Labs wants a customer portal; the problem behind it is not stated yet",
+    "the_ask": "A customer portal",
+    "fields": {
+      "problem": {
+        "state": "missing",
+        "value": null
+      },
+      "who": {
+        "state": "too_vague",
+        "value": "Northwind Labs, but not who there"
+      },
+      "workaround": {
+        "state": "missing",
+        "value": null
+      },
+      "impact": {
+        "state": "missing",
+        "value": null
+      },
+      "blocked": {
+        "state": "missing",
+        "value": null
+      },
+      "need_by": {
+        "state": "missing",
+        "value": null
+      }
+    },
+    "accounts": [
+      "Northwind Labs"
+    ],
+    "end_client": null,
+    "proposed_solution": "A customer portal",
+    "sub_issues": [],
+    "possible_bugs": [],
+    "possible_duplicate_of": null,
+    "risk_signals": [],
+    "low_confidence_fields": [],
+    "impact_question": "How often does Northwind Labs hit this, and what does it cost them or us today?",
+    "urgent_followup": null,
+    "ask": {
+      "type": "hard",
+      "fields": [
+        "problem",
+        "who",
+        "workaround",
+        "impact"
+      ],
+      "message": "Thanks! To help PM size this:\n\u2022 When Northwind Labs needs something today that a portal would give them, what can't they do, and who is it (their finance team, an admin)?\n\u2022 What do they or we do instead today?\n\u2022 How often does it happen, and what does it cost (time, delays, unhappy clients)?"
+    },
+    "confidence": "medium"
+  }
+}

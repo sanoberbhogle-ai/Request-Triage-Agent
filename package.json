@@ -1,0 +1,25 @@
+{
+  "name": "request-triage-agent",
+  "private": true,
+  "type": "module",
+  "description": "An AI agent that turns messy product requests in Slack into complete, triaged Linear tickets. Demo data: the fictional product Ledgerline.",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test src/*.test.mts",
+    "demo": "node scripts/demo.mts",
+    "start": "node src/run.mts",
+    "check": "node scripts/check-env.mts && node scripts/check-connections.mts",
+    "eval": "node scripts/eval.mts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^22.18.0"
+  }
+}

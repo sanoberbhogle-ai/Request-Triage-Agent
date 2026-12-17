@@ -1,0 +1,61 @@
+{
+  "_note": "Hand-written sample answer in the brain's exact JSON shape, so the demo runs offline. Replace with real model output: npm run demo -- --record",
+  "answer": {
+    "summary": "Paid invoices show as unpaid for Northwind Labs, a few times a week",
+    "the_ask": "Fix payment status on paid invoices",
+    "fields": {
+      "problem": {
+        "state": "complete",
+        "value": "Paid invoices show as unpaid"
+      },
+      "who": {
+        "state": "complete",
+        "value": "Northwind Labs and the Ledgerline support agent"
+      },
+      "workaround": {
+        "state": "complete",
+        "value": "Check the bank feed by hand"
+      },
+      "impact": {
+        "state": "complete",
+        "value": "A few times a week, and the client gets a wrong message"
+      },
+      "blocked": {
+        "state": "missing",
+        "value": null
+      },
+      "need_by": {
+        "state": "missing",
+        "value": null
+      }
+    },
+    "accounts": [
+      "Northwind Labs"
+    ],
+    "end_client": null,
+    "proposed_solution": null,
+    "sub_issues": [],
+    "possible_bugs": [
+      "Paid invoices show as unpaid after the client paid"
+    ],
+    "possible_duplicate_of": null,
+    "risk_signals": [
+      {
+        "type": "frustration",
+        "evidence": "Really frustrating, I had to apologize to the client."
+      }
+    ],
+    "low_confidence_fields": [],
+    "impact_question": null,
+    "urgent_followup": null,
+    "ask": {
+      "type": "soft",
+      "fields": [
+        "blocked",
+        "need_by"
+      ],
+      "message": "Anyone blocked right now, or a date this is tied to? If not, no need to reply."
+    },
+    "confidence": "high"
+  }
+}

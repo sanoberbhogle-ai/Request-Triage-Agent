@@ -1,0 +1,61 @@
+{
+  "_note": "Hand-written sample answer in the brain's exact JSON shape, so the demo runs offline. Replace with real model output: npm run demo -- --record",
+  "answer": {
+    "summary": "Redwood Group says multi-entity invoicing is a deal breaker for an ~$800K ARR deal",
+    "the_ask": "Multi-entity invoicing",
+    "fields": {
+      "problem": {
+        "state": "too_vague",
+        "value": "\"Multi-entity invoicing\" is named, but not what goes wrong without it"
+      },
+      "who": {
+        "state": "complete",
+        "value": "Redwood Group"
+      },
+      "workaround": {
+        "state": "missing",
+        "value": null
+      },
+      "impact": {
+        "state": "complete",
+        "value": "Deal can't close; about $800K ARR"
+      },
+      "blocked": {
+        "state": "missing",
+        "value": null
+      },
+      "need_by": {
+        "state": "missing",
+        "value": null
+      }
+    },
+    "accounts": [
+      "Redwood Group"
+    ],
+    "end_client": null,
+    "proposed_solution": null,
+    "sub_issues": [],
+    "possible_bugs": [],
+    "possible_duplicate_of": null,
+    "risk_signals": [
+      {
+        "type": "deal_breaker",
+        "evidence": "It's a deal breaker, about $800K ARR."
+      }
+    ],
+    "low_confidence_fields": [],
+    "impact_question": null,
+    "urgent_followup": "Following up since this could affect the Redwood Group deal: is Redwood a prospect, what stage is the deal at, and when is it expected to close? Even a rough answer helps. The other questions can wait.",
+    "ask": {
+      "type": "hard",
+      "fields": [
+        "problem",
+        "workaround",
+        "blocked",
+        "need_by"
+      ],
+      "message": "Since this could affect the Redwood Group deal, a couple of quick questions first:\n\u2022 Is Redwood Group a prospect or a current customer?\n\u2022 What stage is the deal at, and when is it expected to close?\n\nWhen you have a moment, these help PM size it:\n\u2022 What can't Redwood do today without multi-entity invoicing, and who on their side is affected?\n\u2022 What do they do instead today?"
+    },
+    "confidence": "medium"
+  }
+}
