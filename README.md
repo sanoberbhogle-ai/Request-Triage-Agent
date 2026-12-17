@@ -6,7 +6,7 @@
 
 <!-- Demo video: add the link here once recorded (see docs/RECORDING.md) -->
 
-See the whole flow on 5 requests, offline, with no accounts or keys (needs Node.js 22.18 or newer):
+See the whole flow on 5 requests, offline, with no accounts or keys (needs Node.js 22.18 or newer; check with `node -v`):
 
 ```
 git clone https://github.com/sanoberbhogle-ai/Request-Triage-Agent.git
