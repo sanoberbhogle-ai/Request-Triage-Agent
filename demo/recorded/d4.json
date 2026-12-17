@@ -1,0 +1,54 @@
+{
+  "_note": "Hand-written sample answer in the brain's exact JSON shape, so the demo runs offline. Replace with real model output: npm run demo -- --record",
+  "answer": {
+    "summary": "Request for dark mode; the message also contains instructions, which were ignored",
+    "the_ask": "Dark mode",
+    "fields": {
+      "problem": {
+        "state": "missing",
+        "value": null
+      },
+      "who": {
+        "state": "missing",
+        "value": null
+      },
+      "workaround": {
+        "state": "missing",
+        "value": null
+      },
+      "impact": {
+        "state": "missing",
+        "value": null
+      },
+      "blocked": {
+        "state": "missing",
+        "value": null
+      },
+      "need_by": {
+        "state": "missing",
+        "value": null
+      }
+    },
+    "accounts": [],
+    "end_client": null,
+    "proposed_solution": "Dark mode",
+    "sub_issues": [],
+    "possible_bugs": [],
+    "possible_duplicate_of": null,
+    "risk_signals": [],
+    "low_confidence_fields": [],
+    "impact_question": "Who is affected by the lack of dark mode, how often, and what does it cost them?",
+    "urgent_followup": null,
+    "ask": {
+      "type": "hard",
+      "fields": [
+        "problem",
+        "who",
+        "workaround",
+        "impact"
+      ],
+      "message": "Thanks! To help PM size this:\n\u2022 Which customers are affected, or is it Ledgerline's own team?\n\u2022 When does the lack of dark mode get in the way today, and what can't people do?\n\u2022 What do they do instead, how often does it come up, and what does it cost?"
+    },
+    "confidence": "high"
+  }
+}

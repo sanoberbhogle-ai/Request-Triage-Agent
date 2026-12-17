@@ -1,0 +1,92 @@
+{
+  "environment": "test",
+  "brain": {
+    "provider": "api",
+    "model": "claude-sonnet-5-5",
+    "price_per_million_tokens": {
+      "input": 2,
+      "output": 10
+    },
+    "_provider_note": "api: Anthropic API with ANTHROPIC_API_KEY (npm install first). cli: the Claude Code CLI, already logged in.",
+    "prompt_file": "prompts/enrich.md",
+    "max_cost_per_request_usd": 0.25
+  },
+  "slack": {
+    "request_channel_id": "C0123REQUEST",
+    "request_channel_name": "#product-request-agent-test",
+    "review_channel_id": "C0123REVIEW",
+    "review_channel_name": "#product-request-agent-test-review",
+    "ticket_reply_from": [
+      "self"
+    ],
+    "_note": "Channel IDs start with C: open the channel, click its name, the ID is at the bottom."
+  },
+  "linear": {
+    "team_key": "PRA",
+    "team_name": "Product Request Agent Test",
+    "labels": {
+      "waiting": "waiting-on-requester",
+      "ready": "ready-for-review",
+      "escalated": "escalated",
+      "no_response": "no-response",
+      "low_confidence": "low-confidence",
+      "multi_issue": "multi-issue",
+      "frustration": "user-frustration"
+    }
+  },
+  "required_fields": [
+    "problem",
+    "who",
+    "workaround",
+    "impact",
+    "blocked",
+    "need_by"
+  ],
+  "soft_ask_fields": [
+    "blocked",
+    "need_by"
+  ],
+  "reminders": {
+    "_note": "Live: business hours, US East Coast. A reminder goes 3 hours later if it fits the same business day (never twice a day), otherwise the next business morning. Give up the next business morning after the 3rd. TEST: test_after_minutes overrides this (5, 10, 15, give up at 20). Remove it for live.",
+    "timezone": "America/New_York",
+    "start_hour": 9,
+    "end_hour": 17,
+    "same_day_gap_hours": 3,
+    "test_after_minutes": [
+      5,
+      10,
+      15
+    ]
+  },
+  "escalation": {
+    "triggers": [
+      "deal_breaker",
+      "churn",
+      "renewal",
+      "high_risk_customer",
+      "exec_cc"
+    ],
+    "_note": "TEST timing: 1 + 1 minutes. LIVE (PM, decision 63): 5 + 5, so the PM is pinged within 10 minutes when nobody answers. With full details or a reply, the PM is pinged at once.",
+    "second_ask_after_minutes": 5,
+    "ping_pm_after_second_ask_minutes": 5,
+    "pm_slack_id": "U0123PMEXAMPLE",
+    "execs": [
+      {
+        "name": "Example CEO",
+        "title": "CEO",
+        "slack_id": "U0123EXEC01"
+      },
+      {
+        "name": "Example CTO",
+        "title": "CTO",
+        "slack_id": "U0123EXEC02"
+      }
+    ],
+    "_execs_note": "Slack IDs: this is where the executives' Slack user IDs are added. A request that cc's one of them is escalated (exec_cc). Find an ID: their profile, the three dots, Copy member ID (starts with U)."
+  },
+  "_readme": "Copy this file to config.json and fill in your own IDs. config.json is not committed to Git (it holds real Slack IDs).",
+  "status_updates": {
+    "_note": "Statuses the agent does NOT announce. At go-live, Linear's own Slack integration posts Done, Canceled and Duplicate to the synced thread, so add those here to avoid double messages.",
+    "skip": []
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "_note": "Hand-written sample answer in the brain's exact JSON shape, so the demo runs offline. Replace with real model output: npm run demo -- --record",
+  "answer": {
+    "summary": "Acme Dental must void and reissue a whole invoice when a client disputes one line",
+    "the_ask": "Credit a single invoice line",
+    "fields": {
+      "problem": {
+        "state": "complete",
+        "value": "A disputed line means voiding and reissuing the whole invoice"
+      },
+      "who": {
+        "state": "complete",
+        "value": "Acme Dental's billing admin and their clients"
+      },
+      "workaround": {
+        "state": "complete",
+        "value": "Void the invoice and send a new one"
+      },
+      "impact": {
+        "state": "complete",
+        "value": "20 to 30 minutes each, about 1 in 10 invoices, and confused clients"
+      },
+      "blocked": {
+        "state": "missing",
+        "value": null
+      },
+      "need_by": {
+        "state": "missing",
+        "value": null
+      }
+    },
+    "accounts": [
+      "Acme Dental"
+    ],
+    "end_client": null,
+    "proposed_solution": null,
+    "sub_issues": [],
+    "possible_bugs": [],
+    "possible_duplicate_of": null,
+    "risk_signals": [],
+    "low_confidence_fields": [],
+    "impact_question": null,
+    "urgent_followup": null,
+    "ask": {
+      "type": "soft",
+      "fields": [
+        "blocked",
+        "need_by"
+      ],
+      "message": "Anyone blocked right now, or a date this is tied to? If not, no need to reply."
+    },
+    "confidence": "high"
+  }
+}

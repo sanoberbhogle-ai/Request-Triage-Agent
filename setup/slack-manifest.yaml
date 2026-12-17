@@ -1,0 +1,34 @@
+# Slack app manifest for the Product Request Agent.
+# Use it at https://api.slack.com/apps -> Create New App -> From an app manifest.
+# Rename the app for your own workspace. Least privilege: only what the agent needs (decision 29).
+#
+# These scopes are for PRIVATE channels (groups:*). For public channels, swap in
+# channels:history + channels:read, and the event message.channels.
+
+display_information:
+  name: Product Request Agent (Test)
+  description: Checks product requests for missing details and asks follow-up questions in the request's thread.
+
+features:
+  bot_user:
+    display_name: Product Request Agent (Test)
+    always_online: true
+
+oauth_config:
+  scopes:
+    bot:
+      - groups:history    # read messages in the private request channel
+      - groups:read       # see the private channels it was invited to
+      - chat:write        # reply in threads, post in the review channel
+      - users:read        # look up who posted
+      - reactions:write   # the eyes emoji while it works (decision 49)
+
+settings:
+  event_subscriptions:
+    bot_events:
+      - message.groups    # new messages and replies in private channels
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: true   # Slack pushes events to the agent; no public web address needed
+  token_rotation_enabled: false

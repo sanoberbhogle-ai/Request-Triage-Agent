@@ -1,0 +1,149 @@
+[
+  {
+    "id": "t001",
+    "grade": "great",
+    "account": null,
+    "text": "Ask: support SSO with Okta. Why: the prospect's security policy requires every vendor tool to use their Okta login, so access is removed automatically when someone leaves. Without it, their security team won't approve Ledgerline, and the deal can't close. This is a deal breaker. I'm very close to the deal and in the later stages. If we can get it in the next 2 weeks, that would be amazing. Or if we can show a prototype, that would also be nice. The deal size is about $1.5M CARR.",
+    "expected": {
+      "the_ask": "Support SSO with Okta",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "The prospect's security policy requires Okta login for every vendor tool"
+        },
+        "who": {
+          "label": "complete",
+          "value": "A prospect in a late-stage deal"
+        },
+        "workaround": {
+          "label": "answered_none",
+          "value": "None. Without it, security will not approve."
+        },
+        "impact": {
+          "label": "complete",
+          "value": "The deal cannot close. About $1.5M CARR."
+        },
+        "blocked": {
+          "label": "complete",
+          "value": "Yes, the deal is blocked"
+        },
+        "need_by": {
+          "label": "complete",
+          "value": "2 weeks. A prototype would also help."
+        }
+      },
+      "action": "none",
+      "status": "Triage",
+      "labels": [
+        "ready-for-review"
+      ],
+      "risk_signals": [
+        "deal-breaker"
+      ]
+    },
+    "teaches": [
+      "A workaround of 'none' can be implied",
+      "A requested date is a need-by, never a promise",
+      "Deal size is impact"
+    ]
+  },
+  {
+    "id": "t002",
+    "grade": "bad",
+    "account": null,
+    "text": "We want Slack notifications.",
+    "expected": {
+      "the_ask": "Slack notifications",
+      "fields": {
+        "problem": {
+          "label": "missing",
+          "value": null
+        },
+        "who": {
+          "label": "missing",
+          "value": null
+        },
+        "workaround": {
+          "label": "missing",
+          "value": null
+        },
+        "impact": {
+          "label": "missing",
+          "value": null
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "hard",
+      "ask_about": [
+        "problem",
+        "who",
+        "workaround",
+        "impact"
+      ],
+      "status": "Needs More Info",
+      "labels": []
+    },
+    "example_followup": "Thanks! To help PM size this: when does someone miss something today without a notification, and who is it? What does that cost (time, a delayed request, an unhappy user)? How do they find out today?",
+    "teaches": [
+      "A feature name is not a problem. Probe for the situation and the cost."
+    ]
+  },
+  {
+    "id": "t003",
+    "grade": "okay",
+    "account": null,
+    "text": "For every invoice synced from QuickBooks, this customer's billing admin copies the PO number from QuickBooks and re-enters it in Ledgerline. That adds about 5 minutes an invoice, about 40 invoices a week. They need the PO number on the invoice without switching tools.",
+    "expected": {
+      "the_ask": "Show the QuickBooks PO number on Ledgerline invoices",
+      "fields": {
+        "problem": {
+          "label": "complete",
+          "value": "The billing admin copies PO numbers from QuickBooks by hand"
+        },
+        "who": {
+          "label": "complete",
+          "value": "This customer's billing admin"
+        },
+        "workaround": {
+          "label": "complete",
+          "value": "Copy and re-enter by hand"
+        },
+        "impact": {
+          "label": "complete",
+          "value": "About 5 minutes an invoice, about 40 invoices a week"
+        },
+        "blocked": {
+          "label": "missing",
+          "value": null
+        },
+        "need_by": {
+          "label": "missing",
+          "value": null
+        }
+      },
+      "action": "ask",
+      "ask_type": "soft",
+      "ask_about": [
+        "blocked",
+        "need_by"
+      ],
+      "status": "Triage",
+      "labels": [
+        "ready-for-review"
+      ]
+    },
+    "example_followup": "Anyone blocked right now, or a date this is tied to? If not, no need to reply.",
+    "teaches": [
+      "Good enough is good enough. Only a soft ask for Blocked and Need-by.",
+      "Do not ask the requester for company-wide volume. That is lookup data."
+    ]
+  }
+]
